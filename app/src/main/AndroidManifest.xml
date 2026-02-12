@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RoadApp"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_GOOGLE_MAPS_API_KEY" />
+
+        <!-- Splash / Role Selection -->
+        <activity android:name=".RoleSelectionActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Auth -->
+        <activity android:name=".auth.CustomerLoginActivity" />
+        <activity android:name=".auth.OtpVerifyActivity" />
+        <activity android:name=".auth.AdminLoginActivity" />
+        <activity android:name=".auth.OwnerLoginActivity" />
+        <activity android:name=".auth.OwnerRegisterActivity" />
+        <activity android:name=".auth.WorkerLoginActivity" />
+
+        <!-- Customer -->
+        <activity android:name=".customer.CustomerDashboardActivity" />
+        <activity android:name=".customer.NearbyShopsActivity" />
+        <activity android:name=".customer.BookServiceActivity" />
+        <activity android:name=".customer.CartActivity" />
+        <activity android:name=".customer.CheckoutActivity" />
+        <activity android:name=".customer.OrderHistoryActivity" />
+        <activity android:name=".customer.TrackingActivity" />
+        <activity android:name=".customer.CommonProblemActivity" />
+
+        <!-- Owner -->
+        <activity android:name=".owner.OwnerDashboardActivity" />
+        <activity android:name=".owner.AllProductsActivity" />
+        <activity android:name=".owner.DeliveryStaffActivity" />
+        <activity android:name=".owner.AssignDeliveryActivity" />
+        <activity android:name=".owner.OrdersListActivity" />
+        <activity android:name=".owner.ManageServicesActivity" />
+
+        <!-- Worker -->
+        <activity android:name=".worker.WorkerDashboardActivity" />
+        <activity android:name=".worker.CustomerDetailsActivity" />
+
+        <!-- Admin -->
+        <activity android:name=".admin.AdminDashboardActivity" />
+        <activity android:name=".admin.ManageOwnersActivity" />
+        <activity android:name=".admin.ManageCustomersActivity" />
+        <activity android:name=".admin.ManageOrdersActivity" />
+        <activity android:name=".admin.ManageBookingsActivity" />
+
+    </application>
+</manifest>
